@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Support - Event Planner and Approval System{% endblock %}
+
+{% block styles %}
+<style>
+    .faq-card {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .faq-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    .faq-card h4 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .faq-card h4 i {
+        color: var(--primary);
+        flex-shrink: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mb-8 text-center">
+    <h1 class="h1">How can we help you?</h1>
+    <p class="text-muted lead">Everything you need to know about the Event Planner and Approval System.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Frequently Asked Questions</h2>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-diagram-3"></i> How does the approval hierarchy work?</h4>
+                <p>The system implements a multi-level approval workflow:</p>
+                <ol style="line-height: 1.8; padding-left: 1.25rem;">
+                    <li><strong>Student Submission</strong> — The event organizer fills out the structured form and submits the proposal.</li>
+                    <li><strong>Faculty Review</strong> — A Faculty member reviews the event and can Approve, Reject, or Request Changes.</li>
+                    <li><strong>Department Head Review</strong> — If approved by Faculty, it moves to the Department Head for final decision.</li>
+                    <li><strong>Admin Escalation</strong> — Urgent or high-budget events may be escalated directly to the Admin for expedited review.</li>
+                </ol>
+                <p class="small text-muted mb-0">Each transition is logged in the system's audit trail for full transparency.</p>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-x-octagon"></i> What happens if my event is rejected?</h4>
+                <p>If your event is rejected at any stage:</p>
+                <ul style="line-height: 1.8; padding-left: 1.25rem;">
+                    <li>You will see the rejection reason on your dashboard and in the event's status details.</li>
+                    <li>Your event status changes to <strong>"Rejected"</strong> and no further approval actions occur.</li>
+                    <li>You may choose to <strong>delete the rejected event</strong> or create a new, revised proposal.</li>
+                    <li>If the reviewer selects <strong>"Changes Requested"</strong> instead, you can edit and resubmit the proposal.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-pencil-square"></i> Can I edit a submitted event?</h4>
+                <p>You can only edit events that are in <strong>"Draft"</strong> status or when <strong>"Changes Requested"</strong>
+                    has been initiated by a reviewer. Events that are already approved, pending higher review, or rejected cannot
+                    be modified.</p>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-clock-history"></i> How long does the approval process take?</h4>
+                <p>Typical turnaround time is <strong>3–5 business days</strong>, depending on the number of pending reviews.
+                    Urgent events (flagged at submission) are highlighted in red for reviewers and receive priority processing.
+                    You can track your event's real-time status on your dashboard.</p>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-arrow-return-left"></i> Can I withdraw an event after submission?</h4>
+                <p>Yes. You can withdraw events that are in <strong>"Draft"</strong> or <strong>"Pending Faculty"</strong> status.
+                    Once an event has advanced past the Faculty review stage or has been approved, withdrawal is no longer permitted.
+                    Withdrawn events are marked accordingly in your history.</p>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-file-earmark-pdf"></i> How do I download my event report?</h4>
+                <p>After submitting an event, you can download a themed PDF report from the confirmation page or your event details.
+                    The PDF includes your submitter contact details, event information, and a unique reference ID. You can also
+                    download a <strong>Workflow Status PDF</strong> showing the complete approval timeline.</p>
+            </div>
+        </div>
+
+        <div class="card faq-card mb-4">
+            <div class="card-body">
+                <h4 class="text-primary"><i class="bi bi-shield-lock"></i> Is my data secure?</h4>
+                <p>Absolutely. The system implements multiple security layers:</p>
+                <ul style="line-height: 1.8; padding-left: 1.25rem;">
+                    <li><strong>CSRF Protection</strong> on all forms with automatic token refresh for long sessions.</li>
+                    <li><strong>Rate Limiting</strong> on login, registration, and event submission endpoints.</li>
+                    <li><strong>Input Sanitization</strong> (XSS prevention) on all user-submitted data.</li>
+                    <li><strong>SHA-256 Audit Trail</strong> integrity verification to detect log tampering.</li>
+                    <li><strong>Session Security</strong> with configurable timeouts and secure cookie attributes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card bg-light border-0">
+            <div class="card-body">
+                <h3 class="mb-4">Contact Support</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary); width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;">
+                            <i class="bi bi-envelope-at" style="font-size: 1.25rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; line-height: 1.2;">Email Support</div>
+                            <div style="font-size: 0.8125rem; color: var(--secondary);">{{ admin_email }}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary); width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;">
+                            <i class="bi bi-telephone" style="font-size: 1.25rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; line-height: 1.2;">Phone</div>
+                            <div style="font-size: 0.8125rem; color: var(--secondary);">{{ admin_phone }}</div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="small text-muted">Hours: Mon-Fri, 9am - 5pm</div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="mb-3">Quick Links</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <a href="{{ url_for('main.about') }}" class="btn btn-light btn-sm" style="justify-content: flex-start;">
+                        <i class="bi bi-info-circle mr-2"></i> About the System
+                    </a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.get_started') }}" class="btn btn-light btn-sm" style="justify-content: flex-start;">
+                        <i class="bi bi-speedometer2 mr-2"></i> My Dashboard
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm" style="justify-content: flex-start;">
+                        <i class="bi bi-person-plus mr-2"></i> Register Now
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% from "shared/event_status_badge.html" import status_badge %}
+
+{% block title %}Admin Review: {{ event.reference_id }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <nav class="mb-4">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Admin Event Review</li>
+        </ul>
+    </nav>
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="h2">Event Review Oversight</h1>
+            <p class="text-muted">Detailed examination and final administrative decision for <span class="fw-bold">#{{ event.reference_id }}</span>.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+             {% if event.is_urgent %}
+            <span class="badge badge-danger px-3 py-2">
+                <i class="bi bi-lightning-fill mr-2"></i>URGENT
+            </span>
+            {% endif %}
+            {{ status_badge(event.status) }}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Event Core Details -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h5 text-primary"><i class="bi bi-info-circle mr-2"></i>Proposal Details: {{ event.title }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="text-muted small">Event Type</label>
+                        <div class="fw-bold">{{ event.event_type }}</div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="text-muted small">Venue / Location</label>
+                        <div class="fw-bold">{{ event.venue }}</div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="text-muted small">Event Date</label>
+                        <div class="fw-bold">{{ event.event_date.strftime('%B %d, %Y') if event.event_date else 'N/A' }}</div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="text-muted small">Schedule</label>
+                        <div class="fw-bold">
+                            {{ event.start_time.strftime('%I:%M %p') if event.start_time else 'N/A' }} — 
+                            {{ event.end_time.strftime('%I:%M %p') if event.end_time else 'N/A' }}
+                        </div>
+                    </div>
+                    <div class="col-12 mb-4">
+                        <label class="text-muted small">Event Description</label>
+                        <div class="p-4 bg-light rounded border small">
+                            {{ event.description }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4 class="h6 mb-3 fw-bold text-uppercase small text-secondary">Audience & Reach</h4>
+                        <div class="mb-2">
+                            <span class="text-muted small">Target:</span> {{ event.audience_type }}
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-muted small">Expected Size:</span> {{ event.audience_size }} persons
+                        </div>
+                        <div>
+                            <span class="text-muted small">External:</span> {{ 'Allowed' if event.is_external_audience else 'None' }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="h6 mb-3 fw-bold text-uppercase small text-secondary">Financial Overview</h4>
+                        <div class="mb-2">
+                            <span class="text-muted small">Requested Budget:</span> 
+                            <span class="text-success fw-bold">{{ event.budget | format_inr }}</span>
+                        </div>
+                        {% if event.budget_breakdown %}
+                        <div class="small p-3 bg-light rounded border italic">
+                            {{ event.budget_breakdown }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical & Security -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h5"><i class="bi bi-tools mr-2"></i>Logistics & Safety</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center gap-2">
+                        <i class="bi {{ 'bi-check-circle-fill text-success' if event.requires_projector else 'bi-dash-circle text-muted' }}"></i>
+                        <span>Projector / Display</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="bi {{ 'bi-check-circle-fill text-success' if event.requires_microphone else 'bi-dash-circle text-muted' }}"></i>
+                        <span>Audio / Microphone</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="bi {{ 'bi-check-circle-fill text-success' if event.requires_live_streaming else 'bi-dash-circle text-muted' }}"></i>
+                        <span>Live Broadcast</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="bi {{ 'bi-check-circle-fill text-success' if event.requires_security else 'bi-dash-circle text-muted' }}"></i>
+                        <span>On-site Security</span>
+                    </div>
+                </div>
+                
+                {% if event.technical_requirements or event.security_requirements %}
+                <div class="row mt-4">
+                    {% if event.technical_requirements %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Technical Notes</label>
+                        <div class="small p-3 bg-light rounded border">{{ event.technical_requirements }}</div>
+                    </div>
+                    {% endif %}
+                    {% if event.security_requirements %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Security Notes</label>
+                        <div class="small p-3 bg-light rounded border">{{ event.security_requirements }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Workflow History -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h5"><i class="bi bi-diagram-3 mr-2"></i>Approval History</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-container border-0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Reviewer</th>
+                                <th>Decision</th>
+                                <th>Comments</th>
+                                <th class="text-right">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for approval in event.approvals|sort(attribute='timestamp') %}
+                            <tr>
+                                <td><span class="badge badge-info">{{ approval.level.value }}</span></td>
+                                <td>
+                                    <div class="fw-medium">{{ approval.approver.username if approval.approver else 'System' }}</div>
+                                </td>
+                                <td>
+                                    {% if approval.decision.value == 'Approved' %}
+                                    <span class="text-success"><i class="bi bi-check-circle mr-1"></i>Approved</span>
+                                    {% elif approval.decision.value == 'Rejected' %}
+                                    <span class="text-danger"><i class="bi bi-x-circle mr-1"></i>Rejected</span>
+                                    {% else %}
+                                    <span class="text-warning"><i class="bi bi-pencil-square mr-1"></i>Changes Requested</span>
+                                    {% endif %}
+                                </td>
+                                <td><div class="small text-muted">{{ approval.comments or 'No feedback provided.' }}</div></td>
+                                <td class="text-right small text-muted">{{ approval.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center p-4 text-muted small">This proposal is at the initial review stage.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Audit Trail -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h5"><i class="bi bi-shield-lock mr-2"></i>Administrative Audit Trail</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-container border-0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Performed By</th>
+                                <th>Activity Details</th>
+                                <th class="text-right">Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in audit_logs %}
+                            <tr>
+                                <td><code class="text-primary fw-bold" style="font-size: 0.7rem;">{{ log.action_type }}</code></td>
+                                <td class="small">{{ log.display_username }}</td>
+                                <td class="small text-muted">{{ log.details }}</td>
+                                <td class="text-right small text-muted" style="font-size: 0.7rem;">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center p-4 text-muted small">No audit activity recorded.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Review Action Panel -->
+        {% set action_url = url_for('admin.decide_event', event_id=event.id) %}
+        {% set back_url = url_for('admin.dashboard') %}
+        {% include 'shared/review_form.html' %}
+
+        <!-- Requester Information -->
+        <div class="card shadow-md">
+            <div class="card-body">
+                <h4 class="h6 mb-4"><i class="bi bi-person-lines-fill mr-2"></i>Requester Profile</h4>
+                {% if event.creator %}
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="profile-avatar bg-primary text-white" style="width: 54px; height: 54px; font-size: 1.5rem;">
+                        {{ event.creator.username[0]|upper }}
+                    </div>
+                    <div>
+                        <div class="fw-bold h5 mb-0">{{ event.creator.full_name or event.creator.username }}</div>
+                        <div class="small text-muted">{{ event.creator.role.value }} — {{ event.creator.department or 'General' }}</div>
+                    </div>
+                </div>
+                <div class="p-3 bg-light rounded border">
+                    <div class="mb-2 small flex items-center gap-3">
+                        <i class="bi bi-envelope text-primary"></i> {{ event.creator.email }}
+                    </div>
+                    <div class="small flex items-center gap-3">
+                        <i class="bi bi-telephone text-primary"></i> {{ event.creator.contact_number or 'Unlisted' }}
+                    </div>
+                </div>
+                {% else %}
+                <div class="p-4 bg-danger-light text-danger rounded border text-center small">
+                    <i class="bi bi-exclamation-triangle mr-2"></i> Creator account was deleted.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if event.escalated_to_admin %}
+        <!-- Escalation Context -->
+        <div class="card border-warning" style="background: var(--warning-light);">
+            <div class="card-body">
+                <h4 class="h6 text-warning mb-3"><i class="bi bi-flag-fill mr-2"></i>Escalation Context</h4>
+                <div class="p-3 bg-white rounded border border-warning small italic">
+                    "{{ event.escalation_reason or 'No specific reason provided by the department head.' }}"
+                </div>
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-info-circle mr-1"></i> Escalated by Department Head for final intervention.
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Export/Download -->
+        <div class="card">
+            <div class="card-body">
+                <h4 class="h6 mb-3">Offline Archiving</h4>
+                <p class="small text-muted mb-4">Generate a tamper-proof PDF version of this proposal and its current status.</p>
+                <div class="flex vertical gap-2">
+                    <a href="{{ url_for('events.download_pdf', event_id=event.id) }}" class="btn btn-light w-full">
+                        <i class="bi bi-file-earmark-pdf mr-2"></i> Basic Summary
+                    </a>
+                    <a href="{{ url_for('events.download_status_pdf', event_id=event.id) }}" class="btn btn-light w-full">
+                        <i class="bi bi-clock-history mr-2"></i> Full Timeline PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

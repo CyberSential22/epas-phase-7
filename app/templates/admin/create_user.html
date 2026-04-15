@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Create New User - Admin{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <div>
+        <h1 class="h2">Create New User Account</h1>
+        <p class="text-muted">Manually construct user access levels, roles, and departmental affiliations.</p>
+    </div>
+    <div class="flex gap-2">
+        <a href="{{ url_for('admin.manage_users') }}" class="btn btn-light"><i class="bi bi-x-circle mr-2"></i> Cancel</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="mb-0 text-primary"><i class="bi bi-person-plus-fill mr-2"></i> Account Details</h3>
+    </div>
+    <div class="card-body">
+        <form action="{{ url_for('admin.create_user') }}" method="POST" id="createUserForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="row">
+                <!-- Username -->
+                <div class="col-md-6 mb-4">
+                    <label for="username" class="form-label fw-bold">Username <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="username" name="username"
+                        placeholder="e.g. john_doe" value="{{ values.username if values else '' }}" required>
+                    <div class="form-text">Must be unique across the system.</div>
+                </div>
+
+                <!-- Full Name -->
+                <div class="col-md-6 mb-4">
+                    <label for="full_name" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="full_name" name="full_name"
+                        placeholder="e.g. John Doe" value="{{ values.full_name if values else '' }}" required>
+                </div>
+
+                <!-- Email -->
+                <div class="col-12 mb-4">
+                    <label for="email" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email"
+                        placeholder="e.g. user@example.com" value="{{ values.email if values else '' }}" required>
+                </div>
+
+                <!-- Role -->
+                <div class="col-12 mb-4">
+                    <label for="role" class="form-label fw-bold">System Role <span class="text-danger">*</span></label>
+                    <select class="form-control" id="role" name="role" required onchange="toggleDeptField()">
+                        {% for role in roles %}
+                        <option value="{{ role }}" {% if values and values.role==role %}selected{% endif %}>
+                            {{ role }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Department -->
+                <div class="col-12 mb-4" id="deptField" style="display: none;">
+                    <label for="department" class="form-label fw-bold">Department <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="department" name="department"
+                        placeholder="e.g. School of Engineering"
+                        value="{{ values.department if values else '' }}">
+                </div>
+
+                <!-- Contact Number -->
+                <div class="col-12 mb-4">
+                    <label for="contact_number" class="form-label fw-bold">Contact Number <span class="text-danger">*</span></label>
+                    <div class="flex gap-2">
+                        <select class="form-control" name="country_code" style="max-width: 120px;">
+                            <option value="+91" selected>+91 (IN)</option>
+                            <option value="+1">+1 (US)</option>
+                            <option value="+44">+44 (UK)</option>
+                            <option value="+971">+971 (UAE)</option>
+                        </select>
+                        <input type="text" class="form-control" id="contact_number" name="contact_number"
+                            placeholder="10-digit mobile number"
+                            value="{{ values.contact_number if values else '' }}" required>
+                    </div>
+                </div>
+
+                <div class="col-12 mb-4">
+                    <hr class="text-muted">
+                </div>
+
+                <!-- Password -->
+                <div class="col-12 mb-4">
+                    <label for="password" class="form-label fw-bold">Password <span class="text-danger">*</span></label>
+                    <div class="flex gap-2">
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password')" style="padding: 0 1rem;">
+                            <i class="bi bi-eye" id="toggle_password_icon"></i>
+                        </button>
+                    </div>
+                    <div class="form-text">Min. 8 chars, mixed case & numbers.</div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-12 mb-4">
+                    <label for="confirm_password" class="form-label fw-bold">Confirm Password <span class="text-danger">*</span></label>
+                    <div class="flex gap-2">
+                        <input type="password" class="form-control" id="confirm_password"
+                            name="confirm_password" required>
+                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('confirm_password')" style="padding: 0 1rem;">
+                            <i class="bi bi-eye" id="toggle_confirm_password_icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary w-100 py-3" style="font-size: 1.1rem;">
+                    <i class="bi bi-check-circle-fill mr-2"></i> Create Account
+                </button>
+            </div>
+        </form>
+    </div>
+    <div class="card-footer text-muted small">
+        <i class="bi bi-info-circle-fill text-info mr-2"></i> Administratively created accounts are set to
+        <strong>Active</strong> and <strong>Verified</strong> by default.
+    </div>
+</div>
+
+<script>
+    function toggleDeptField() {
+        const role = document.getElementById('role').value;
+        const deptField = document.getElementById('deptField');
+        const deptInput = document.getElementById('department');
+
+        if (role === 'Faculty' || role === 'Department Head' || role === 'DeptHead') {
+            deptField.style.display = 'block';
+            deptInput.required = true;
+        } else {
+            deptField.style.display = 'none';
+            deptInput.required = false;
+        }
+    }
+
+    // Initialize visibility on load
+    document.addEventListener('DOMContentLoaded', toggleDeptField);
+
+    function togglePassword(fieldId) {
+        const input = document.getElementById(fieldId);
+        const icon = document.getElementById('toggle_' + fieldId + '_icon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+
+    // Form matching validation
+    document.getElementById('createUserForm').onsubmit = function (e) {
+        const pass = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+
+        if (pass !== confirm) {
+            e.preventDefault();
+            alert("Passwords do not match!");
+            return false;
+        }
+        return true;
+    };
+</script>
+{% endblock %}

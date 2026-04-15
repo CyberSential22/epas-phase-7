@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Workflow Analytics - Admin{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="h2">System Workflows & Configuration</h1>
+    <p class="text-muted">Manage departmental routing queues and seamlessly transfer pending approval workloads to ensure uninterrupted operations.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100 border-left-warning shadow">
+            <div class="card-header bg-white py-3">
+                <h3 class="m-0 font-weight-bold text-warning">Role Succession / Data Transfer</h3>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-4">Transfer pending workflow items from a retiring or reassigned approver to a successor. Designed for seamless role transitions.</p>
+                <form action="{{ url_for('admin.transfer_approvals') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Current Holder (From)</label>
+                        <select name="from_user_id" class="form-control" required>
+                            <option value="">Select current approver...</option>
+                            {% for user in eligible_users %}
+                                <option value="{{ user.id }}">{{ user.username }} ({{ user.role.value }}) - {{ user.pending_count }} Pending</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Successor (To)</label>
+                        <select name="to_user_id" class="form-control" required>
+                            <option value="">Select successor...</option>
+                            {% for user in eligible_users %}
+                                <option value="{{ user.id }}">{{ user.username }} ({{ user.role.value }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text small">Successor must match the exact role of the current holder.</div>
+                    </div>
+
+                    <div class="alert alert-danger py-2 px-3 small border-left-danger mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Warning:</strong> This action will reassign all pending approval tasks from the selected user to the successor. This cannot be undone.
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning fw-bold text-dark shadow-sm">
+                            <i class="bi bi-arrow-left-right me-2"></i> Transfer Approvals
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">Department Management</h3>
+                <span class="badge bg-primary rounded-pill">{{ departments|length }}</span>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('admin.add_department') }}" method="POST" class="mb-4 d-flex gap-2">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="text" name="department_name" class="form-control" placeholder="New Department Name" required>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-plus"></i> Add</button>
+                </form>
+
+                <div class="table-container border-0 shadow-none" style="max-height: 250px; overflow-y: auto;">
+                    <table class="table table-hover align-middle w-100 mb-0">
+                        <thead style="position: sticky; top: 0; background: white; z-index: 1;">
+                            <tr>
+                                <th>Department Name</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dept in departments %}
+                            <tr>
+                                <td class="fw-bold">{{ dept.name }}</td>
+                                <td class="text-end">
+                                    <form action="{{ url_for('admin.delete_department', dept_id=dept.id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete the department {{ dept.name }}?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            title="Delete Department">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted py-4">No departments configured yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="small text-muted mt-3">
+                    <i class="bi bi-info-circle"></i> Departments listed here will appear in the registration dropdown.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

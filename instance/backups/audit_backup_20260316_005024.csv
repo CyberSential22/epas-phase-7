@@ -1,0 +1,60 @@
+Timestamp,User,Action,Entity,Details,IP
+2026-03-15 08:23:52.817349,N/A,CREATE,USER(7),Registered new user: kashif,127.0.0.1
+2026-03-15 09:51:19.873726,N/A,LOGOUT,USER(7),User logged out: kashif,127.0.0.1
+2026-03-15 09:51:45.044858,N/A,LOGIN,USER(2),User logged in: faculty_test,127.0.0.1
+2026-03-15 10:23:13.857855,N/A,LOGOUT,USER(2),User logged out: faculty_test,127.0.0.1
+2026-03-15 10:24:11.514580,N/A,LOGIN,USER(3),User logged in: head_test,127.0.0.1
+2026-03-15 10:28:42.885179,N/A,LOGOUT,USER(3),User logged out: head_test,127.0.0.1
+2026-03-15 10:31:04.925216,admin,LOGIN,USER(5),User logged in: admin_test,127.0.0.1
+2026-03-15 14:32:12.763935,N/A,CREATE,USER(8),Registered new user: Kashif Shaikh,127.0.0.1
+2026-03-15 16:17:31.948289,N/A,CREATE,EVENT(6),Created event: test,127.0.0.1
+2026-03-15 16:17:38.856880,N/A,LOGOUT,USER(8),User logged out: Kashif Shaikh,127.0.0.1
+2026-03-15 16:18:29.118366,N/A,LOGIN,USER(2),User logged in: faculty_test,127.0.0.1
+2026-03-15 16:19:15.551166,N/A,APPROVE,EVENT(6),Faculty faculty_test decision: Approve. Comments: ,127.0.0.1
+2026-03-15 16:19:22.882474,N/A,LOGOUT,USER(2),User logged out: faculty_test,127.0.0.1
+2026-03-15 16:19:51.496968,N/A,LOGIN,USER(3),User logged in: head_test,127.0.0.1
+2026-03-15 16:20:14.106352,N/A,APPROVE,EVENT(6),Dept Head head_test decision: Approve. Comments: ,127.0.0.1
+2026-03-15 16:20:21.200907,N/A,LOGOUT,USER(3),User logged out: head_test,127.0.0.1
+2026-03-15 16:29:32.026060,admin,LOGIN,USER(5),User logged in: admin_test,127.0.0.1
+2026-03-15 17:22:37.058548,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 17:23:21.075843,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1
+2026-03-15 17:23:31.939828,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 17:25:18.134042,Kashif,CREATE,USER(6),Registered new user: Kashif,127.0.0.1
+2026-03-15 17:29:53.439225,Kashif,CREATE,EVENT(7),Created event: event,127.0.0.1
+2026-03-15 17:30:03.965517,Kashif,LOGOUT,USER(6),User logged out: Kashif,127.0.0.1
+2026-03-15 17:32:48.177630,N/A,CREATE,USER(7),Registered new user: Head of Department,127.0.0.1
+2026-03-15 17:32:58.741666,N/A,LOGOUT,USER(7),User logged out: Head of Department,127.0.0.1
+2026-03-15 17:34:15.519454,N/A,CREATE,USER(8),Registered new user: The Director,127.0.0.1
+2026-03-15 17:34:30.356836,N/A,LOGOUT,USER(8),User logged out: The Director,127.0.0.1
+2026-03-15 17:34:51.158324,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1
+2026-03-15 17:35:28.728985,admin,EDIT,USER(7),Role updated from Student to Faculty for Head of Department,127.0.0.1
+2026-03-15 17:35:34.482599,admin,EDIT,USER(8),Role updated from Student to Department Head for The Director,127.0.0.1
+2026-03-15 17:35:48.729799,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 17:36:29.298166,N/A,LOGIN,USER(7),User logged in: Head of Department,127.0.0.1
+2026-03-15 17:38:29.905017,N/A,LOGOUT,USER(7),User logged out: Head of Department,127.0.0.1
+2026-03-15 17:38:52.675403,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1
+2026-03-15 17:40:24.466175,admin,DELETE,USER(8),Deleted user: The Director (Department Head). 0 events preserved with NULL creator.,127.0.0.1
+2026-03-15 17:40:29.027404,admin,DELETE,USER(7),Deleted user: Head of Department (Faculty). 0 events preserved with NULL creator.,127.0.0.1
+2026-03-15 17:42:15.470129,admin,DELETE,EVENT(1),Admin deleted event: Annual Tech Symposium (Ref: EVT-0001),127.0.0.1
+2026-03-15 17:42:19.370252,admin,DELETE,EVENT(2),Admin deleted event: Career Fair 2026 (Ref: EVT-0002),127.0.0.1
+2026-03-15 17:42:23.257644,admin,DELETE,EVENT(3),Admin deleted event: Music Under the Stars (Ref: EVT-0003),127.0.0.1
+2026-03-15 17:42:27.174234,admin,DELETE,EVENT(4),Admin deleted event: test (Ref: EVT-0004),127.0.0.1
+2026-03-15 17:42:31.163003,admin,DELETE,EVENT(5),Admin deleted event: 32 bit (Ref: EVT-0005),127.0.0.1
+2026-03-15 17:42:35.864622,admin,DELETE,EVENT(6),Admin deleted event: test (Ref: EVT-0006),127.0.0.1
+2026-03-15 18:21:14.629764,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 18:22:38.108208,Kashif,LOGIN,USER(6),User logged in: Kashif,127.0.0.1
+2026-03-15 18:26:53.277225,Kashif,LOGOUT,USER(6),User logged out: Kashif,127.0.0.1
+2026-03-15 18:28:33.203872,Head of Department,CREATE,USER(7),Registered new user: Head of Department,127.0.0.1
+2026-03-15 18:32:52.791618,Head of Department,LOGOUT,USER(7),User logged out: Head of Department,127.0.0.1
+2026-03-15 18:33:12.144922,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1
+2026-03-15 18:33:20.867851,admin,EDIT,USER(7),Role updated from Student to Faculty for Head of Department,127.0.0.1
+2026-03-15 18:33:24.900986,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 18:33:58.900258,Head of Department,LOGIN,USER(7),User logged in: Head of Department,127.0.0.1
+2026-03-15 18:35:20.736487,Head of Department,LOGOUT,USER(7),User logged out: Head of Department,127.0.0.1
+2026-03-15 18:37:10.104363,The Director,CREATE,USER(8),Registered new user: The Director,127.0.0.1
+2026-03-15 18:37:22.031585,The Director,LOGOUT,USER(8),User logged out: The Director,127.0.0.1
+2026-03-15 18:37:33.823985,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1
+2026-03-15 18:37:42.972371,admin,EDIT,USER(8),Role updated from Student to Department Head for The Director,127.0.0.1
+2026-03-15 18:37:47.925612,admin,LOGOUT,USER(5),User logged out: admin,127.0.0.1
+2026-03-15 18:38:15.389490,The Director,LOGIN,USER(8),User logged in: The Director,127.0.0.1
+2026-03-15 19:15:12.779171,admin,LOGIN,USER(5),User logged in: admin,127.0.0.1

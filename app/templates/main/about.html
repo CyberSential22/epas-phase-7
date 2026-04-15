@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block title %}About - Event Planner and Approval System{% endblock %}
+
+{% block styles %}
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 3rem 0 2rem;
+    }
+
+    .about-hero h1 {
+        font-size: 2rem;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .about-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .team-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .team-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .team-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--info));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0 auto 1rem;
+    }
+
+    .team-card h4 {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .tech-box {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        height: 100%;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tech-box:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .tech-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        background: var(--secondary-light);
+        border-radius: 0.5rem;
+    }
+
+    .tech-item i {
+        color: var(--primary);
+        font-size: 1.25rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-content">
+    <div class="about-hero">
+        <h1>About the Project</h1>
+        <p class="text-muted">Event Planner and Approval System — A Web-Based Workflow Automation Platform</p>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="bi bi-info-circle mr-2"></i>Project Overview</h3>
+            <p>The Event Planner and Approval System is a production-grade web application designed to
+                digitize and automate the complete lifecycle of organizational event management. It replaces
+                traditional paper-based proposal routing with a secure, multi-level digital workflow.</p>
+            <p>The system enforces a structured approval hierarchy (Student → Faculty → Department Head → Admin)
+                with full audit trail logging, role-based access control (RBAC), and real-time status tracking.
+                Built with modern web technologies, it ensures transparency, accountability, and efficiency in
+                event planning and approval processes.</p>
+        </div>
+    </div>
+
+    <!-- Key Objectives -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="bi bi-bullseye mr-2"></i>Key Objectives</h3>
+            <ul style="line-height: 2; padding-left: 1.25rem;">
+                <li>Replace manual paperwork with a <strong>digitized submission and approval workflow</strong>.</li>
+                <li>Implement a <strong>multi-level approval hierarchy</strong> with escalation mechanisms for urgent
+                    events.</li>
+                <li>Enforce <strong>Role-Based Access Control (RBAC)</strong> with four distinct user roles.</li>
+                <li>Provide <strong>real-time event tracking</strong> with timeline visualization and PDF report
+                    generation.</li>
+                <li>Maintain a <strong>tamper-evident audit trail</strong> with SHA-256 integrity verification.</li>
+                <li>Ensure <strong>production-grade security</strong> with CSRF protection, rate limiting, and input
+                    sanitization.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Project Team -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="bi bi-people mr-2"></i>Project Team</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">KS</div>
+                    <h4>Kashif Shaikh</h4>
+                    <div class="small text-muted">Lead Developer &amp; System Architect</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">AG</div>
+                    <h4>Aditya Gond</h4>
+                    <div class="small text-muted">Database Developer</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">YR</div>
+                    <h4>Yaduvansh Singh Ranawat</h4>
+                    <div class="small text-muted"> Backend Developer</div>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: var(--primary-light); border-radius: 0.5rem;">
+                <strong class="text-primary">Project Guide:</strong> Ms. Saumya
+            </div>
+        </div>
+    </div>
+
+        <!-- Technology Stack -->
+        <div class="card mb-4 w-100">
+            <div class="card-body p-5">
+                <h3 class="text-primary mb-4 text-center"><i class="bi bi-cpu mr-2"></i>Technology Stack</h3>
+                <div class="row g-4">
+                    <!-- Frontend Stack -->
+                    <div class="col-12">
+                        <div class="tech-box">
+                            <h5 class="text-primary mb-4 border-bottom pb-2"><i class="bi bi-window mr-2"></i>Frontend Stack</h5>
+                            <div class="tech-list">
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-code-slash"></i>
+                                    <div>
+                                        <div class="fw-bold">HTML5 & CSS3</div>
+                                        <div class="small text-muted">Vanilla CSS</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-file-earmark-code"></i>
+                                    <div>
+                                        <div class="fw-bold">Jinja2 Templates</div>
+                                        <div class="small text-muted">Server-side Rendering</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-lightning"></i>
+                                    <div>
+                                        <div class="fw-bold">JavaScript</div>
+                                        <div class="small text-muted">Vanilla DOM Elements</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backend Stack -->
+                    <div class="col-12">
+                        <div class="tech-box">
+                            <h5 class="text-primary mb-4 border-bottom pb-2"><i class="bi bi-server mr-2"></i>Backend Stack</h5>
+                            <div class="tech-list">
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-filetype-py"></i>
+                                    <div>
+                                        <div class="fw-bold">Python 3</div>
+                                        <div class="small text-muted">Core Language</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-box"></i>
+                                    <div>
+                                        <div class="fw-bold">Flask</div>
+                                        <div class="small text-muted">Micro Web Framework</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-shield-lock"></i>
+                                    <div>
+                                        <div class="fw-bold">Flask-Login/Werkzeug</div>
+                                        <div class="small text-muted">Auth & Security Layer</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Database Stack -->
+                    <div class="col-12">
+                        <div class="tech-box">
+                            <h5 class="text-primary mb-4 border-bottom pb-2"><i class="bi bi-database mr-2"></i>Database Stack</h5>
+                            <div class="tech-list">
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-hdd-stack"></i>
+                                    <div>
+                                        <div class="fw-bold">SQLite / PostgreSQL</div>
+                                        <div class="small text-muted">Database Engine</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-diagram-3"></i>
+                                    <div>
+                                        <div class="fw-bold">SQLAlchemy</div>
+                                        <div class="small text-muted">Object-Relational Mapper</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                    <div>
+                                        <div class="fw-bold">Flask-Migrate</div>
+                                        <div class="small text-muted">Alembic Migrations</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Stack Used -->
+                    <div class="col-12">
+                        <div class="tech-box">
+                            <h5 class="text-primary mb-4 border-bottom pb-2"><i class="bi bi-tools mr-2"></i>Additional Stack Used</h5>
+                            <div class="tech-list">
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-shield-check"></i>
+                                    <div>
+                                        <div class="fw-bold">Flask-WTF / WTForms</div>
+                                        <div class="small text-muted">Validation & CSRF Guard</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                    <div>
+                                        <div class="fw-bold">ReportLab</div>
+                                        <div class="small text-muted">System PDF Generation</div>
+                                    </div>
+                                </div>
+                                <div class="tech-item bg-white border">
+                                    <i class="bi bi-envelope"></i>
+                                    <div>
+                                        <div class="fw-bold">Twilio / MSG91 Gateway</div>
+                                        <div class="small text-muted">Notification Gateway</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

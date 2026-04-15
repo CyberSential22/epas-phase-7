@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}EventFlow — Event Planner and Approval System{% endblock %}
+
+{% block styles %}
+<style>
+    .hero {
+        text-align: center;
+        padding: 4rem 0 3rem;
+    }
+
+    .hero-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-brand img,
+    .hero-brand .logo-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .hero-brand .brand-text {
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero p {
+        font-size: 1.125rem;
+        color: var(--secondary);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+    }
+
+    .hero-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.875rem;
+        color: #059669;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-status .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #10b981;
+    }
+
+    .btn-hero {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        padding: 0.875rem 2rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.2s;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-hero:hover {
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+        transform: translateY(-2px);
+    }
+
+    /* About the System Section */
+    .about-section {
+        padding: 3rem 0;
+    }
+
+    .about-section h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .feature-item {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .feature-item .icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-item h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 1.75rem;
+        }
+
+        .hero-brand {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <!-- Task 1: Logo at top-left adjacent to text logo -->
+    <div class="hero-brand">
+        <div class="logo-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+        <span class="brand-text">EventFlow</span>
+    </div>
+
+    <div class="hero-status"><span class="dot"></span> System Status: {{ status }}</div>
+    <h1>Seamless Event Approvals</h1>
+    <p>A comprehensive platform for digitizing event planning workflows. Submit events, track multi-level approvals,
+        and manage organizational activities — all in one place.</p>
+    <a href="{{ url_for('main.get_started') }}" class="btn-hero">Get Started →</a>
+</div>
+
+<!-- Task 4: About the System Section -->
+<section class="about-section">
+    <h2 style="text-align: center;">About the System</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 1rem; color: var(--secondary);">
+        The Event Planner and Approval System digitizes the end-to-end event lifecycle — from proposal
+        submission to multi-level approval — replacing manual paperwork with a structured, transparent workflow
+        backed by Role-Based Access Control (RBAC).
+    </p>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <div class="icon-wrap" style="background: var(--primary-light); color: var(--primary);">
+                <i class="bi bi-send-check"></i>
+            </div>
+            <h3>Digital Submission</h3>
+            <p>Submit event proposals with structured forms covering audience, budget, technical requirements,
+                and security needs — all validated and sanitized server-side.</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-wrap" style="background: var(--success-light); color: var(--success);">
+                <i class="bi bi-diagram-3"></i>
+            </div>
+            <h3>Multi-Level Workflow</h3>
+            <p>Events progress through Faculty → Department Head → Admin approval stages with escalation support
+                for time-sensitive requests.</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-wrap" style="background: var(--warning-light); color: var(--warning);">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h3>RBAC &amp; Security</h3>
+            <p>Granular role-based access (Student, Faculty, Dept Head, Admin) with CSRF protection, rate
+                limiting, and SHA-256 audit trail integrity verification.</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-wrap" style="background: var(--info-light); color: var(--info);">
+                <i class="bi bi-activity"></i>
+            </div>
+            <h3>Real-Time Tracking</h3>
+            <p>Track your event's journey through each approval stage with live status updates, timeline views,
+                and downloadable PDF reports.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

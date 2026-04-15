@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Rejected Events - Faculty{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="h2">Rejected Events History</h1>
+    <p class="text-muted">List of events that did not meet the necessary criteria during review.</p>
+</div>
+
+<!-- Search -->
+{% include "shared/search_filter.html" %}
+
+<div class="card border-danger">
+    <div class="card-body p-0">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Title</th>
+                        <th>Org. Dept.</th>
+                        <th>Decision Date</th>
+                        <th>Final Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in pagination.items %}
+                    <tr>
+                        <td>
+                            <div class="fw-bold">{{ event.title }}</div>
+                            <div class="small text-muted">ID: {{ event.reference_id }}</div>
+                            <div class="small text-danger mt-1">Reason: {{ event.rejection_reason or 'No reason provided.' }}</div>
+                        </td>
+                        <td>{{ event.creator.department or 'N/A' }}</td>
+                        <td class="small">{{ event.updated_at.strftime('%d %b %Y') if event.updated_at else 'N/A' }}</td>
+                        <td>
+                            {% from "shared/event_status_badge.html" import status_badge %}
+                            {{ status_badge(event.status) }}
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('faculty.review', event_id=event.id) }}"
+                                class="btn btn-sm btn-outline-secondary">View</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-8 text-muted">No rejected events found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white">
+        {% include "shared/pagination.html" %}
+    </div>
+</div>
+{% endblock %}
