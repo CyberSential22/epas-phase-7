@@ -1,0 +1,61 @@
+# Virtual Environments
+venv/
+ENV/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Databases
+instance/*.db
+*.sqlite3
+instance/*.sqlite3
+
+# Environment Variables (Secrets)
+.env
+.flaskenv
+instance/config.py
+
+# Logs
+logs/
+*.log
+instance/*.log
+error.log
+
+# IDE Settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+coverage.xml
+.coverage
+htmlcov/
+nosetests.xml
+.tox/
+
+# OS files
+.DS_Store
+Thumbs.db
